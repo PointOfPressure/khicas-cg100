@@ -1,0 +1,70 @@
+echo "    Compiling fstream.cc ..."
+    Compiling fstream.cc ...
+[ -d .o/ ] || mkdir -p .o/
+sh3eb-elf-g++ -Wall -Wextra -Woverloaded-virtual -Wpointer-arith -Wshadow -Wredundant-decls -Wcast-qual -Os -mb -m4a-nofpu -mhitachi -nostdlib  -ffreestanding -fno-strict-aliasing  -std=c++98 -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections -Os -g0 -DNDEBUG=1 -fomit-frame-pointer -fvisibility-inlines-hidden -fno-threadsafe-statics -fno-enforce-eh-specs -MMD -MT "fstream.s .o/fstream.o" -o .o/fstream.o -c fstream.cc
+fstream.cc: In member function 'void ustl::fstream::set_and_throw(ustl::ios_base::iostate, const char*)':
+fstream.cc:66:76: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+   if (ios_base::set_and_throw (s)) USTL_THROW (file_exception (op, name()));
+                                                                            ^
+fstream.cc:64:53: warning: unused parameter 'op' [-Wunused-parameter]
+ void fstream::set_and_throw (iostate s, const char* op)
+                                                     ^~
+fstream.cc: In member function 'off_t ustl::fstream::seek(off_t, ustl::ios_base::seekdir)':
+fstream.cc:147:11: warning: comparison of unsigned expression < 0 is always false [-Wtype-limits]
+     if (p < 0)
+         ~~^~~
+fstream.cc: In member function 'off_t ustl::fstream::readsome(void*, off_t)':
+fstream.cc:183:17: warning: comparison of unsigned expression < 0 is always false [-Wtype-limits]
+     while ((brn < 0) & (errno == EINTR));
+             ~~~~^~~
+fstream.cc:186:19: warning: comparison of unsigned expression < 0 is always false [-Wtype-limits]
+     else if ((brn < 0) & (errno != EAGAIN))
+               ~~~~^~~
+fstream.cc:189:129: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+       if (!brn && ios_base::set_and_throw (eofbit | failbit)) USTL_THROW( stream_bounds_exception ("read", name(), pos(), n, 0));
+                                                                                                                                 ^
+fstream.cc: In member function 'off_t ustl::fstream::write(const void*, off_t)':
+fstream.cc:206:80: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
+        USTL_THROW(stream_bounds_exception ("write", name(), pos() - bw, n, bw));
+                                                                                ^
+fstream.cc: In member function 'void ustl::fstream::stat(stat&) const':
+fstream.cc:244:34: warning: unused parameter 'rs' [-Wunused-parameter]
+ void fstream::stat (struct stat& rs) const
+                                  ^~
+fstream.cc: In member function 'int ustl::fstream::ioctl(const char*, int, long int)':
+fstream.cc:254:33: warning: unused parameter 'rname' [-Wunused-parameter]
+ int fstream::ioctl (const char* rname, int request, long argument)
+                                 ^~~~~
+fstream.cc:254:44: warning: unused parameter 'request' [-Wunused-parameter]
+ int fstream::ioctl (const char* rname, int request, long argument)
+                                            ^~~~~~~
+fstream.cc:254:58: warning: unused parameter 'argument' [-Wunused-parameter]
+ int fstream::ioctl (const char* rname, int request, long argument)
+                                                          ^~~~~~~~
+fstream.cc: In member function 'int ustl::fstream::fcntl(const char*, int, long int)':
+fstream.cc:267:33: warning: unused parameter 'rname' [-Wunused-parameter]
+ int fstream::fcntl (const char* rname, int request, long argument)
+                                 ^~~~~
+fstream.cc:267:44: warning: unused parameter 'request' [-Wunused-parameter]
+ int fstream::fcntl (const char* rname, int request, long argument)
+                                            ^~~~~~~
+fstream.cc:267:58: warning: unused parameter 'argument' [-Wunused-parameter]
+ int fstream::fcntl (const char* rname, int request, long argument)
+                                                          ^~~~~~~~
+In file included from ualgobase.h:7:0,
+                 from cmemlink.h:7,
+                 from memlink.h:7,
+                 from memblock.h:7,
+                 from ustring.h:7,
+                 from fstream.h:8,
+                 from fstream.cc:6:
+uutility.h: In instantiation of 'T1 ustl::max(const T1&, const T2&) [with T1 = unsigned int; T2 = int]':
+ustring.h:282:45:   required from here
+uutility.h:77:15: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+     return (b < a ? a : b);
+             ~~^~~
+echo "Linking .o/libustl.a ..."
+Linking .o/libustl.a ...
+rm -f .o/libustl.a
+sh3eb-elf-ar qc .o/libustl.a .o/ustdxept.o .o/ofstream.o .o/uexception.o .o/unew.o .o/memblock.o .o/cmemlink.o .o/ualgobase.o .o/bktrace.o .o/sistream.o .o/sostream.o .o/fstream.o .o/mistream.o .o/memlink.o .o/ustring.o .o/ubitset.o
+sh3eb-elf-ranlib .o/libustl.a

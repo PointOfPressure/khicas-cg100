@@ -1,0 +1,8 @@
+#! /bin/bash
+/bin/rm -f console.o main.o launch.o zdisplay.o
+make -f Makefile.90 compress cas90a.mzs cas90b.mzs 
+# make -f Makefile.90 khicasfr.g3a # requires signature!!!
+/bin/cp cas90*.mzs /shared/tmp/
+echo "cas90*.mzs built\n copy to malherbe:casio\nrun mk50 for fxcg50"
+# /bin/cp khicasfr.g3a /shared/tmp
+# /bin/cp emu*.9e ~/.wine/drive_c/

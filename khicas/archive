@@ -1,0 +1,5 @@
+#! /bin/bash
+sha256sum *.c *.cc *.h *.a > sha.txt
+tar cvfz mpnew.tgz readme.txt math* helpen.cc helpfr.cc compress.cc k*.cc y*.cc z*.cc assistant.cc *.c sha256.h first.cc index.cc input_lexer.ll input_lexer.cc lexer.h.bak input_parser.yy input_parser.cc Makefile* *.h *.ld *.bmp *.hpp *.cpp console.cc main.cc iostream.new iostream mk* *.png qrcodegen.c archive launch*.cc sign.cc libmicropy.a libtommath.a sha.txt *steps*c
+cp mpnew.tgz /shared/tmp
+#scp mp.tgz malherbe:tmp

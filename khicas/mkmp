@@ -1,0 +1,7 @@
+#! /bin/bash
+/bin/rm -f console.o main.o zdisplay.o
+make -f Makefile.mp
+make -f Makefile.mp mpcasena.mzs mpcasenb.mzs
+/bin/cp khicasmp.g3a khicas1z.g3a mpcas*mzs cas100*.mzs /shared/tmp/
+echo "khicas1z.g3a and khicasmp.g3a were not rebuild.\nUpdated files :\n mpcasa.mzs mpcasb.mzs cas100a.mzs cas100b.mzs \n -> copy to malherbe:casio/mpm"
+# /bin/cp emu*.9e ~/.wine/drive_c/

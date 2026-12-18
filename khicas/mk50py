@@ -1,0 +1,9 @@
+#! /bin/bash
+/bin/rm -f console.o main.o launch.o zdisplay.o
+make -f Makefile.90 PY=1 compress cas50a.mzs cas50b.mzs 
+# make -f Makefile.90 khicas5z.g3a
+/bin/cp cas50*.mzs /shared/tmp/
+/bin/cp khicas5z.g3a /shared/tmp
+echo "cas50*.mzs built \ncopy to malherbe:casio\nrun mk90 for Graph 90"
+# /bin/cp khicasfr.g3a /shared/tmp
+# /bin/cp emu*.9e ~/.wine/drive_c/

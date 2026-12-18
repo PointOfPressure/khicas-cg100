@@ -1,0 +1,2 @@
+/* fx-CG100 port: C++ name for <string.h> (Parisse's toolchain had these) */
+#include <string.h>

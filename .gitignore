@@ -1,0 +1,10 @@
+toolchain/
+build-tc/
+dl/
+build/
+*.o
+*.g3a
+*.elf
+*.bin
+probe/b/
+shots/dev/
