@@ -9,13 +9,13 @@ its licence: `UPSTREAM.md`. giac is GPL-3.0-or-later (`LICENSE.GPL3`).
 
 ## Build
 
-1. A toolchain with gint-cu (branch `v1giac`, https://github.com/PointOfPressure/gint-cu): build the toolchain with
-   [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100)'s `tools/build-toolchain.sh`, then install gint-cu into it
-   with `./cu-build.sh <prefix>` from a gint-cu checkout.
-2. With the toolchain at `./toolchain` (a symlink to the prefix is fine), `make VARIANT=light core` gives `build/light/giaccore/` (libgiaccore.a, libustl.a, libtommath.a,
+1. The toolchain: `tools/get-toolchain.sh` in a [cg100-plus](https://github.com/PointOfPressure/cg100-plus) checkout gets the
+   prebuilt compiler and installs [gint-cu](https://github.com/PointOfPressure/gint-cu) into it (Linux x86_64; its
+   docs/DEVELOPING.md says how to build one yourself).
+2. With the toolchain at `./toolchain` (a symlink is fine: `ln -s ~/.local/share/cg100-toolchain toolchain`), `make VARIANT=light core` gives `build/light/giaccore/` (libgiaccore.a, libustl.a, libtommath.a,
    libsupc++.a, giac_cg.h).
-3. In CG100+, `CG_GIAC=<this checkout>/build/light/giaccore CG_TOOLCHAIN=<prefix> tools/build-giac.sh` gives
-   `cgos/CGOS-giac.g3a`.
+3. In a cg100-plus checkout next to this one, `tools/build-giac.sh` gives `cgos/CGOS-giac.g3a` (`CG_GIAC` points at
+   another `giaccore`).
 
 | Dir | What |
 |---|---|
